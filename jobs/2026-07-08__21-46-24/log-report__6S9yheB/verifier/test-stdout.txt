@@ -1,0 +1,80 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+../tests/test_outputs.py FFFF                                            [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_report_exists_and_is_valid_json _____________________
+
+    def test_report_exists_and_is_valid_json():
+        """Criterion 1: /app/report.json exists and contains valid JSON."""
+>       assert REPORT_PATH.exists(), "no report.json found at /app/report.json"
+E       AssertionError: no report.json found at /app/report.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:14: AssertionError
+_________________________ test_total_requests_correct __________________________
+
+    def test_total_requests_correct():
+        """Criterion 2: total_requests equals the number of log lines (6)."""
+>       data = _load_report()
+               ^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _load_report():
+>       assert REPORT_PATH.exists(), "no report.json found at /app/report.json"
+E       AssertionError: no report.json found at /app/report.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:8: AssertionError
+___________________________ test_unique_ips_correct ____________________________
+
+    def test_unique_ips_correct():
+        """Criterion 3: unique_ips equals the count of distinct client IPs (3)."""
+>       data = _load_report()
+               ^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _load_report():
+>       assert REPORT_PATH.exists(), "no report.json found at /app/report.json"
+E       AssertionError: no report.json found at /app/report.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:8: AssertionError
+____________________________ test_top_path_correct _____________________________
+
+    def test_top_path_correct():
+        """Criterion 4: top_path is the most-requested path ('/index.html')."""
+>       data = _load_report()
+               ^^^^^^^^^^^^^^
+
+/tests/test_outputs.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _load_report():
+>       assert REPORT_PATH.exists(), "no report.json found at /app/report.json"
+E       AssertionError: no report.json found at /app/report.json
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+
+/tests/test_outputs.py:8: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_report_exists_and_is_valid_json - Asser...
+FAILED ../tests/test_outputs.py::test_total_requests_correct - AssertionError...
+FAILED ../tests/test_outputs.py::test_unique_ips_correct - AssertionError: no...
+FAILED ../tests/test_outputs.py::test_top_path_correct - AssertionError: no r...
+============================== 4 failed in 0.08s ===============================

@@ -1,0 +1,8 @@
+{
+    "quiet": true,
+    "tasks": [
+        {
+            "path": "."
+        }
+    ]
+}

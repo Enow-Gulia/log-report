@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-07-08__21-46-24",
+    "quiet": true,
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "."
+        }
+    ]
+}
